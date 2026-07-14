@@ -1,0 +1,4 @@
+Dashboard.tsx:147: <div className="card mb-6 shadow-sm border-brand-blue/20 bg-white">
+Dashboard.tsx:173: <div className="card md:col-span-3 shadow-sm border-brand-blue/20 bg-white">
+Dashboard.tsx:192: <div className="card md:col-span-2 shadow-sm border-brand-blue/20 bg-white">
+IndividualView.tsx:136: <div className="card shadow-sm border-brand-blue/20 bg-white">

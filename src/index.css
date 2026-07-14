@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500;600&display=swap');
 
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-brand-red: #E03030;
@@ -18,15 +19,15 @@
 
 @layer base {
   :root {
-    --theme-bg: #F4F6F9;
+    --theme-bg: #F4F8FD; /* Light brand blue instead of gray */
     --theme-surface: #FFFFFF;
-    --theme-txt: #1E293B;
-    --theme-muted: #64748B;
-    --theme-bdr: #E2E8F0;
+    --theme-txt: #0D2B52; /* Deep brand blue instead of dark gray */
+    --theme-muted: #1756A9; /* Brand blue instead of slate gray */
+    --theme-bdr: #D2E2F5; /* Subtly tinted blue border */
     
-    --bg-dashboard: #FFF8F0; /* Soft Peach */
+    --bg-dashboard: #FFF5D0; /* Vibrant Peach/Yellow tinted */
     --bg-areas: #E6F7F1; /* Mint Green */
-    --bg-individual: #F0E6FF; /* Soft Purple */
+    --bg-individual: #EBF4FC; /* Soft Blue tinted */
     --bg-admin: #EAF2F8; /* Soft Blue */
     --bg-evaluacion: #FDEBD0; /* Warm Yellow/Orange */
   }
@@ -69,10 +70,10 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-[#111827] text-white py-3 px-7 rounded-full font-bold text-sm transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-[0_4px_14px_0_rgba(17,24,39,0.39)];
+    @apply bg-[var(--color-brand-blue)] text-white py-3 px-7 rounded-full font-bold text-sm transition-all hover:bg-blue-800 hover:-translate-y-0.5 active:translate-y-0 shadow-[0_4px_14px_0_rgba(23,86,169,0.39)];
   }
   .btn-outline {
-    @apply bg-[var(--theme-surface)] text-[var(--theme-txt)] border-2 border-[var(--theme-bdr)] py-3 px-7 rounded-full font-bold text-sm transition-all hover:border-[#CBD5E1] hover:-translate-y-0.5 active:translate-y-0;
+    @apply bg-[var(--theme-surface)] text-[var(--color-brand-blue)] border-2 border-[var(--color-brand-blue)] py-3 px-7 rounded-full font-bold text-sm transition-all hover:bg-[var(--color-brand-blue)] hover:text-white hover:-translate-y-0.5 active:translate-y-0 shadow-sm hover:shadow-[0_4px_14px_0_rgba(23,86,169,0.2)];
   }
   .btn-danger {
     @apply bg-brand-red/10 text-brand-red py-2 px-5 rounded-full font-bold text-[13px] transition-all hover:bg-brand-red hover:text-white cursor-pointer;
@@ -91,8 +92,8 @@
   }
   
   /* Target all inputs for a massive instant aesthetic uplift */
-  input[type="text"], input[type="email"], input[type="number"], select, textarea {
-    @apply !rounded-[24px] !border-2 !border-transparent !bg-[var(--theme-bg)] !px-6 !py-4 !text-[15px] !font-semibold text-[var(--theme-txt)] transition-all focus:!bg-[var(--theme-surface)] focus:!border-[#1756A9] focus:!ring-4 focus:!ring-[#1756A9]/15 !outline-none hover:bg-[var(--theme-bdr)]/50;
+  input[type="text"], input[type="email"], input[type="number"], input[type="password"], select, textarea {
+    @apply !rounded-[24px] !border-2 !border-transparent !bg-[var(--theme-bg)] !px-6 !py-4 !text-[15px] !font-semibold !text-[var(--theme-txt)] transition-all focus:!bg-[var(--theme-surface)] focus:!border-[#1756A9] focus:!ring-4 focus:!ring-[#1756A9]/15 !outline-none hover:bg-[var(--theme-bdr)]/50;
   }
 }
 

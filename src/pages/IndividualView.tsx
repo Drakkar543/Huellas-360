@@ -44,7 +44,7 @@ export function IndividualView() {
       <div className="mb-6 max-w-sm">
         <label className="form-label">Seleccionar Miembro</label>
         <select 
-          className="w-full p-2.5 border border-[var(--theme-bdr)] rounded-lg text-sm bg-surface outline-none focus:border-[#999] transition-colors"
+          className="w-full p-2.5 border border-[var(--theme-bdr)] rounded-lg text-sm bg-transparent outline-none focus:border-[#999] transition-colors"
           value={selectedId}
           onChange={(e) => setSelectedId(e.target.value)}
         >
@@ -56,7 +56,7 @@ export function IndividualView() {
       </div>
 
       {!m ? (
-        <div className="card text-center p-14 lg:p-24 flex flex-col items-center justify-center bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/20 dark:to-purple-900/20 border-none shadow-inner overflow-hidden relative">
+        <div className="card text-center p-14 lg:p-24 flex flex-col items-center justify-center border-brand-blue/20 shadow-sm shadow-inner overflow-hidden relative">
            <div className="relative mb-8 animate-float">
              <div className="w-48 h-48 bg-indigo-400/20 rounded-[40px] rotate-45 absolute -top-4 -left-4 mix-blend-multiply dark:mix-blend-lighten filter blur-2xl"></div>
              <div className="w-40 h-40 bg-purple-400/20 rounded-full absolute -bottom-8 -right-8 mix-blend-multiply dark:mix-blend-lighten filter blur-2xl animate-pulse-soft"></div>
@@ -68,11 +68,11 @@ export function IndividualView() {
            <p className="text-[var(--theme-muted)] text-[16px] max-w-sm leading-relaxed z-10 font-bold">Selecciona el perfil de un integrante arriba para visualizar todas sus estadísticas al instante.</p>
         </div>
       ) : !m.evaluado ? (
-        <div className="card text-center py-16 flex flex-col items-center bg-white dark:bg-[#1E293B]">
+        <div className="card text-center py-16 flex flex-col items-center bg-[var(--theme-surface)] dark:bg-[#1E293B]">
           <div className="w-24 h-24 bg-red-50 dark:bg-red-900/20 rounded-full flex items-center justify-center text-4xl mb-6">📋</div>
           <div className="text-2xl font-black text-[var(--theme-txt)] mb-2">{m.name}</div>
           <div className="text-[14px] font-bold text-[var(--theme-muted)] mb-6 uppercase tracking-wider">{m.area} · {m.role}</div>
-          <div className="inline-flex bg-brand-blue/10 text-brand-blue font-bold px-6 py-4 rounded-[20px] text-[14px] shadow-sm">
+          <div className="inline-flex bg-brand-blue/10 text-brand-blue dark:text-blue-400 font-bold px-6 py-4 rounded-[20px] text-[14px] shadow-sm">
             Este miembro aún no tiene evaluación registrada. Ve a <strong className="mx-1.5">Captura de Evaluaciones</strong> para ingresarla.
           </div>
         </div>
@@ -90,7 +90,7 @@ export function IndividualView() {
         return (
           <div className="space-y-4">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <div className="card !bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/20 dark:to-indigo-900/20 !border-none shadow-sm">
+              <div className="card shadow-sm border-brand-blue/20">
                 <div className="flex items-center gap-4 mb-5">
                   <div className="w-14 h-14 rounded-full bg-[var(--theme-txt)] flex items-center justify-center text-xl font-semibold text-white shrink-0">
                     {m.name.split(' ').map(n => n[0]).join('').slice(0,2).toUpperCase()}
@@ -104,17 +104,17 @@ export function IndividualView() {
                 </div>
 
                 <div className="grid grid-cols-3 gap-3 mb-5">
-                  <div className="bg-white/60 dark:bg-[#0F172A]/40 rounded-lg p-3 text-center shadow-sm">
-                    <div className="font-mono text-xl font-semibold text-[var(--theme-txt)]">{m.asist}%</div>
-                    <div className="text-[11px] text-[var(--theme-muted)] mt-0.5 font-medium">Asistencia</div>
+                  <div className="bg-brand-blue/10 dark:bg-slate-800/80 rounded-lg p-3 text-center shadow-sm">
+                    <div className="font-mono text-xl font-semibold text-brand-blue dark:text-blue-400">{m.asist}%</div>
+                    <div className="text-[11px] text-brand-blue dark:text-blue-400/70 dark:text-brand-blue dark:text-blue-400/50 mt-0.5 font-bold">Asistencia</div>
                   </div>
-                  <div className="bg-white/60 dark:bg-[#0F172A]/40 rounded-lg p-3 text-center shadow-sm">
-                    <div className="font-mono text-xl font-semibold text-[var(--theme-txt)]">{m.entr}%</div>
-                    <div className="text-[11px] text-[var(--theme-muted)] mt-0.5 font-medium">Tareas a tiempo</div>
+                  <div className="bg-brand-blue/10 dark:bg-slate-800/80 rounded-lg p-3 text-center shadow-sm">
+                    <div className="font-mono text-xl font-semibold text-brand-blue dark:text-blue-400">{m.entr}%</div>
+                    <div className="text-[11px] text-brand-blue dark:text-blue-400/70 dark:text-brand-blue dark:text-blue-400/50 mt-0.5 font-bold">Tareas a tiempo</div>
                   </div>
-                  <div className="bg-white/60 dark:bg-[#0F172A]/40 rounded-lg p-3 text-center shadow-sm">
-                    <div className="font-mono text-xl font-semibold text-[var(--theme-txt)]">{m.aportes}</div>
-                    <div className="text-[11px] text-[var(--theme-muted)] mt-0.5 font-medium">Aportes</div>
+                  <div className="bg-brand-blue/10 dark:bg-slate-800/80 rounded-lg p-3 text-center shadow-sm">
+                    <div className="font-mono text-xl font-semibold text-brand-blue dark:text-blue-400">{m.aportes}</div>
+                    <div className="text-[11px] text-brand-blue dark:text-blue-400/70 dark:text-brand-blue dark:text-blue-400/50 mt-0.5 font-bold">Aportes</div>
                   </div>
                 </div>
 
@@ -133,7 +133,7 @@ export function IndividualView() {
                 </div>
               </div>
 
-              <div className="card !bg-gradient-to-br from-purple-50 to-fuchsia-50 dark:from-purple-950/20 dark:to-fuchsia-900/20 !border-none shadow-sm">
+              <div className="card shadow-sm border-brand-blue/20">
                 <div className="text-[15px] font-black mb-2 text-[var(--theme-txt)] tracking-tight">Evaluación 360° por criterio</div>
                 <div className="flex flex-wrap gap-3 mb-3 text-[11px]">
                   <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-[#C0392B]"></span>Líder</span>
@@ -157,11 +157,11 @@ export function IndividualView() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-              <div className="card lg:col-span-2 !bg-gradient-to-br from-orange-50 to-amber-50 dark:from-orange-950/20 dark:to-amber-900/20 !border-none shadow-sm">
+              <div className="card lg:col-span-2 shadow-sm border-brand-yellow/20">
                 <div className="text-[15px] font-black mb-3 text-[var(--theme-txt)] tracking-tight">Desglose por criterio</div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-[13px]">
-                    <thead className="bg-[var(--theme-bg)]">
+                    <thead className="bg-brand-blue/5 dark:bg-slate-800 border-b border-brand-blue/20">
                       <tr>
                         <th className="py-2.5 px-3 font-semibold text-muted border-b border-[var(--theme-bdr)]">Criterio</th>
                         <th className="py-2.5 px-3 font-semibold text-muted border-b border-[var(--theme-bdr)]">Líder</th>
@@ -193,7 +193,7 @@ export function IndividualView() {
                 </div>
               </div>
 
-              <div className="card !bg-gradient-to-br from-emerald-50 to-green-50 dark:from-emerald-950/20 dark:to-green-900/20 !border-none shadow-sm">
+              <div className="card shadow-sm border-brand-green/20">
                 <div className="text-[15px] font-black mb-3 text-[var(--theme-txt)] tracking-tight">Fortalezas identificadas</div>
                 {m.fortalezas?.length ? m.fortalezas.map((f, i) => (
                   <div key={i} className="flex items-start gap-2 text-[13px] mb-2">

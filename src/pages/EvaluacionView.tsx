@@ -105,7 +105,7 @@ export function EvaluacionView() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div>
-          <div className="card mb-5 !bg-gradient-to-br from-blue-50 to-sky-50 dark:from-blue-950/20 dark:to-sky-900/20 !border-none shadow-sm">
+          <div className="card mb-5 shadow-sm border-brand-blue/20">
             <div className="text-[15px] font-black mb-3 text-[var(--theme-txt)] tracking-tight">Selección de Miembro y Periodo</div>
             <div className="space-y-3">
               <div>
@@ -123,7 +123,7 @@ export function EvaluacionView() {
           </div>
 
           {selectedMember && (
-            <div className="card animate-fade-in !bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/20 dark:to-purple-900/20 !border-none shadow-sm">
+            <div className="card animate-fade-in shadow-sm border-brand-blue/20">
               <div className="text-[15px] font-black mb-1 text-[var(--theme-txt)] tracking-tight">Datos Cuantitativos</div>
               <div className="text-xs text-[var(--theme-muted)] mb-4 font-medium">Métricas objetivas del periodo evaluado</div>
               <div className="grid grid-cols-3 gap-3 mb-6">
@@ -198,13 +198,13 @@ export function EvaluacionView() {
                  </div>
                  <div className="text-[13px] text-muted">{scoreLabel(previewScore.final).label}</div>
                  <div className="flex gap-2 justify-center mt-4">
-                   <div className="bg-[#f5f5f3] rounded-lg p-2.5 px-4 min-w-[90px]">
-                     <div className="font-mono text-lg font-semibold">{previewScore.quant.toFixed(2)}</div>
-                     <div className="text-[11px] text-muted">Cuantitativo</div>
+                   <div className="bg-brand-blue/10 dark:bg-brand-blue/20 rounded-lg p-2.5 px-4 min-w-[90px]">
+                     <div className="font-mono text-lg font-semibold text-brand-blue dark:text-blue-400">{previewScore.quant.toFixed(2)}</div>
+                     <div className="text-[11px] text-brand-blue dark:text-blue-300 font-medium">Cuantitativo</div>
                    </div>
-                   <div className="bg-[#f5f5f3] rounded-lg p-2.5 px-4 min-w-[90px]">
-                     <div className="font-mono text-lg font-semibold">{previewScore.qualScore.toFixed(2)}</div>
-                     <div className="text-[11px] text-muted">Cualitativo</div>
+                   <div className="bg-brand-red/10 dark:bg-brand-red/20 rounded-lg p-2.5 px-4 min-w-[90px]">
+                     <div className="font-mono text-lg font-semibold text-brand-red">{previewScore.qualScore.toFixed(2)}</div>
+                     <div className="text-[11px] text-brand-red/80 dark:text-brand-red/60 font-medium">Cualitativo</div>
                    </div>
                  </div>
                </div>
@@ -229,7 +229,7 @@ export function EvaluacionView() {
                </div>
              </div>
            ) : (
-             <div className="card text-center p-14 lg:p-20 text-[var(--theme-muted)] col-span-1 sticky top-6 flex flex-col items-center bg-gradient-to-br from-indigo-50/50 to-transparent dark:from-indigo-950/20 border-dashed">
+             <div className="card text-center p-14 lg:p-20 text-[var(--theme-muted)] col-span-1 sticky top-6 flex flex-col items-center border-brand-blue/20 shadow-sm border-dashed">
                 <div className="w-24 h-24 bg-indigo-100 dark:bg-indigo-950/80 rounded-[32px] flex items-center justify-center text-indigo-500 mb-6 animate-pulse-soft shadow-lg"><ClipboardList size={48} className="drop-shadow-sm"/></div>
                 <div className="text-lg font-black mb-2 text-[var(--theme-txt)]">Calculadora en tiempo real</div>
                 <div className="text-[13px] font-medium max-w-[200px] mx-auto opacity-80">Selecciona un miembro e ingresa los datos en el formulario para proyectar su puntaje.</div>

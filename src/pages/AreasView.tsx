@@ -18,7 +18,7 @@ export function AreasView() {
           color="brand-green"
           icon={<Network size={32} />} 
         />
-        <div className="card text-center p-14 lg:p-24 bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/20 dark:to-emerald-950/20 border-none shadow-inner">
+        <div className="card shadow-sm border-brand-blue/20 p-14 lg:p-24">
           <div className="w-28 h-28 bg-green-100 dark:bg-green-900/30 rounded-[40px] mx-auto flex items-center justify-center text-green-600 mb-6 animate-pulse-soft shadow-[0_10px_30px_rgba(34,197,94,0.3)]"><Network size={54} className="drop-shadow-md"/></div>
           <div className="text-2xl font-black mb-2 text-[var(--theme-txt)]">Sin áreas o personal registrado</div>
           <div className="text-[14px] font-semibold text-[var(--theme-muted)] max-w-sm mx-auto">Crea áreas y agrega miembros desde el Panel de Administración para comenzar a medir.</div>
@@ -71,15 +71,15 @@ export function AreasView() {
       )}
 
       {!areaMembers.length ? (
-        <div className="card text-center p-14 lg:p-20 text-[13px] text-[var(--theme-muted)] bg-gradient-to-br from-green-50/50 to-transparent dark:from-green-950/20 border-dashed">
+        <div className="card text-center p-14 lg:p-20 text-[var(--theme-muted)] shadow-sm border-brand-blue/20 border-dashed flex flex-col items-center">
           <div className="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-[28px] mx-auto flex items-center justify-center text-green-600 mb-5 animate-float shadow-md"><Network size={36} /></div>
-          <div className="font-black text-xl text-[var(--theme-txt)] mb-1">Área vacía</div>
+          <div className="font-black text-xl text-brand-blue dark:text-blue-400 mb-1">Área vacía</div>
           <div className="font-semibold text-[14px]">No hay miembros asignados a esta área aún.</div>
         </div>
       ) : (
         <div className="card overflow-x-auto p-0">
           <table className="w-full text-left text-[13px] border-collapse">
-            <thead className="bg-[var(--theme-bg)]">
+            <thead className="bg-brand-blue/5 dark:bg-slate-800">
               <tr>
                 <th className="py-3 px-4 text-[11px] font-semibold text-[var(--theme-muted)] uppercase tracking-wider border-b border-[var(--theme-bdr)]">Nombre</th>
                 <th className="py-3 px-4 text-[11px] font-semibold text-[var(--theme-muted)] uppercase tracking-wider border-b border-[var(--theme-bdr)]">Rol</th>

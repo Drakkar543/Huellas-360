@@ -34,10 +34,10 @@ export function Dashboard() {
   const countCoord = members.filter(m => m.role !== 'Miembro').length;
 
   const kpis = [
-    { val: avg > 0 ? avg.toFixed(2) : '—', label: 'Promedio', color: 'text-orange-600 dark:text-orange-400', bg: 'bg-[#FFF4E5] dark:bg-[#332211]', icon: <Activity className="w-10 h-10" /> },
-    { val: members.length, label: 'Miembros', color: 'text-blue-600 dark:text-blue-400', bg: 'bg-[#EBF5FB] dark:bg-[#112233]', icon: <Users className="w-10 h-10" /> },
-    { val: countCoord, label: 'Líderes', color: 'text-green-600 dark:text-green-400', bg: 'bg-[#E8F8F5] dark:bg-[#113322]', icon: <Target className="w-10 h-10" /> },
-    { val: evaluados.length, label: 'Evaluados', color: 'text-yellow-600 dark:text-yellow-400', bg: 'bg-[#FEF9E7] dark:bg-[#332A00]', icon: <Star className="w-10 h-10" /> },
+    { val: avg > 0 ? avg.toFixed(2) : '—', label: 'Promedio', color: 'text-brand-yellow dark:text-yellow-400', bg: 'bg-[var(--theme-surface)]', badgeColor: 'bg-brand-yellow text-white', icon: <Activity className="w-6 h-6" /> },
+    { val: members.length, label: 'Miembros', color: 'text-brand-blue dark:text-blue-400', bg: 'bg-[var(--theme-surface)]', badgeColor: 'bg-brand-blue text-white', icon: <Users className="w-6 h-6" /> },
+    { val: countCoord, label: 'Líderes', color: 'text-brand-green dark:text-green-400', bg: 'bg-[var(--theme-surface)]', badgeColor: 'bg-brand-green text-white', icon: <Target className="w-6 h-6" /> },
+    { val: evaluados.length, label: 'Evaluados', color: 'text-brand-red dark:text-red-400', bg: 'bg-[var(--theme-surface)]', badgeColor: 'bg-brand-red text-white', icon: <Star className="w-6 h-6" /> },
   ];
 
   const sorted = [...scores].filter(m => m.evaluado).sort((a, b) => b.final - a.final);
@@ -76,8 +76,8 @@ export function Dashboard() {
       {/* KPIs */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8">
         {kpis.map((k, i) => (
-          <div key={i} className={`rounded-[32px] p-6 lg:p-8 flex flex-col items-center justify-center text-center transition-transform hover:-translate-y-1 duration-300 ${k.bg}`}>
-            <div className={`mb-4 animate-float ${k.color} drop-shadow-sm`}>{k.icon}</div>
+          <div key={i} className={`rounded-[32px] p-6 lg:p-8 flex flex-col items-center justify-center text-center transition-transform hover:-translate-y-1 duration-300 border border-brand-blue/10 shadow-sm ${k.bg}`}>
+            <div className={`mb-4 w-12 h-12 flex items-center justify-center rounded-2xl animate-float shadow-md ${k.badgeColor}`}>{k.icon}</div>
             <div className={`font-mono text-4xl lg:text-5xl font-black leading-none mb-2 ${k.color}`}>{k.val}</div>
             <div className={`text-[12px] font-black uppercase tracking-[0.15em] opacity-80 ${k.color}`}>{k.label}</div>
           </div>
@@ -86,9 +86,9 @@ export function Dashboard() {
 
       {/* Top/Bottom */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-8">
-        <div className="card !bg-gradient-to-br from-[#fcfcfa] to-[#f4f6f8] dark:from-[#1E293B] dark:to-[#0F172A] !border-none">
+        <div className="card shadow-[0_10px_40px_-10px_rgba(23,86,169,0.1)] border-brand-blue/20">
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-14 h-14 rounded-2xl bg-yellow-100 text-yellow-600 flex items-center justify-center animate-bounce shadow-[0_8px_20px_rgba(202,138,4,0.2)]"><Trophy size={30} className="drop-shadow-md"/></div>
+            <div className="w-14 h-14 rounded-2xl bg-brand-yellow text-white flex items-center justify-center animate-bounce shadow-lg"><Trophy size={30}/></div>
             <div>
               <div className="text-[17px] font-black text-[var(--theme-txt)] tracking-tight">Podio de Excelencia</div>
               <div className="text-[13px] font-semibold text-[var(--theme-muted)]">Top 3 mayor puntaje final</div>
@@ -114,9 +114,9 @@ export function Dashboard() {
           </div>
         </div>
         
-        <div className="card !bg-gradient-to-br from-[#fff4f4] to-[#ffeded] dark:from-[#3a2020] dark:to-[#1f0f0f] !border-none">
+        <div className="card shadow-[0_10px_40px_-10px_rgba(224,48,48,0.15)] border-brand-red/20">
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-14 h-14 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center animate-pulse-soft shadow-[0_8px_20px_rgba(220,38,38,0.2)]"><AlertTriangle size={30} className="drop-shadow-md"/></div>
+            <div className="w-14 h-14 rounded-2xl bg-brand-red text-white flex items-center justify-center animate-pulse-soft shadow-lg"><AlertTriangle size={30}/></div>
             <div>
               <div className="text-[17px] font-black text-[var(--theme-txt)] tracking-tight">Zona de Riesgo</div>
               <div className="text-[13px] font-semibold text-[var(--theme-muted)]">Requieren seguimiento</div>
@@ -144,14 +144,14 @@ export function Dashboard() {
       </div>
 
       {/* Areas Bar */}
-      <div className="card mb-6 !bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-indigo-950/20 dark:to-blue-900/20 !border-none shadow-sm">
+      <div className="card mb-6 shadow-sm border-brand-blue/20">
         <div className="text-[15px] font-black mb-1 text-[var(--theme-txt)] tracking-tight">Rendimiento comparativo por área</div>
         <div className="text-xs text-[var(--theme-muted)] font-medium mb-5">Promedio de nota final (escala 1–5) por área del semillero</div>
         <div className="space-y-3">
           {areaAvgs.length ? areaAvgs.map((a, i) => (
             <div key={a.area} className="flex items-center gap-3">
               <div className="w-[130px] text-[13px] font-medium text-right shrink-0 truncate" title={a.area}>{a.area}</div>
-              <div className="flex-1 bg-[var(--theme-bdr)] rounded h-7 overflow-hidden">
+              <div className="flex-1 bg-brand-blue/10 dark:bg-brand-blue/20 rounded h-7 overflow-hidden">
                 <div 
                   className="h-full flex items-center justify-end pr-2 transition-all duration-500 min-w-fit"
                   style={{ 
@@ -170,7 +170,7 @@ export function Dashboard() {
 
       {/* Charts */}
       <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-        <div className="card md:col-span-3 !bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-950/20 dark:to-teal-900/20 !border-none shadow-sm">
+        <div className="card md:col-span-3 shadow-sm border-brand-blue/20">
           <div className="text-[15px] font-black mb-1 text-[var(--theme-txt)] tracking-tight">Distribución de puntajes finales</div>
           <div className="text-xs text-[var(--theme-muted)] font-medium mb-4">Todos los miembros del semillero</div>
           <div className="h-[220px]">
@@ -189,7 +189,7 @@ export function Dashboard() {
             />
           </div>
         </div>
-        <div className="card md:col-span-2 !bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-950/20 dark:to-pink-900/20 !border-none shadow-sm">
+        <div className="card md:col-span-2 shadow-sm border-brand-blue/20">
           <div className="text-[15px] font-black mb-1 text-[var(--theme-txt)] tracking-tight">Participación en evaluación</div>
           <div className="text-xs text-[var(--theme-muted)] font-medium mb-4">Porcentaje de completitud 360°</div>
           <div className="h-[220px] relative flex items-center justify-center">
@@ -198,7 +198,7 @@ export function Dashboard() {
                 labels: ['Evaluados', 'Pendientes'],
                 datasets: [{ 
                   data: [evaluados.length, members.length - evaluados.length], 
-                  backgroundColor: ['var(--theme-txt)', 'rgba(156, 163, 175, 0.2)'], borderWidth: 0 
+                  backgroundColor: ['#1756A9', 'rgba(23, 86, 169, 0.15)'], borderWidth: 0 
                 }]
               }}
               options={{ maintainAspectRatio: false, cutout: '72%', plugins: { legend: { display: false } } }}

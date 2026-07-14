@@ -82,7 +82,7 @@ export function AdminView() {
       />
 
       {/* Areas Section */}
-      <div className="card mb-8 !bg-gradient-to-br from-orange-50 to-amber-50 dark:from-orange-950/20 dark:to-amber-900/20 !border-none shadow-sm">
+      <div className="card mb-8 shadow-sm border-brand-yellow/20">
         <div className="flex items-center gap-4 mb-2">
           <div className="w-12 h-12 rounded-[20px] bg-orange-100 dark:bg-orange-950/80 text-orange-600 dark:text-orange-400 flex items-center justify-center animate-bounce shadow-md">
             <Briefcase size={26} className="drop-shadow-sm" />
@@ -98,7 +98,7 @@ export function AdminView() {
             <label className="form-label">Nueva Área</label>
             <input 
               type="text" 
-              className="w-full p-2.5 border border-[var(--theme-bdr)] rounded-lg text-sm bg-surface outline-none focus:border-[#999] transition-colors"
+              className="w-full p-2.5 border border-brand-blue/20 rounded-lg text-sm bg-transparent outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-all font-medium"
               placeholder="Ej: Investigación, Comunicaciones..." 
               value={newArea}
               onChange={e => setNewArea(e.target.value)}
@@ -110,11 +110,11 @@ export function AdminView() {
 
         <div className="flex flex-wrap gap-2">
           {areas.length === 0 ? <div className="text-[13px] text-muted py-2">Aún no hay áreas creadas.</div> : areas.map(a => (
-            <span key={a} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--theme-bdr)] text-[var(--theme-txt)] border border-transparent hover:border-gray-300">
+            <span key={a} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-blue/10 text-brand-blue dark:text-blue-400 border border-transparent hover:border-brand-blue/30 transition-colors">
               {a}
-              <div className="flex gap-1 ml-1 border-l border-gray-300 pl-2">
-                <button className="text-brand-blue hover:opacity-75" onClick={() => setEditAreaModal({ open: true, oldName: a, newName: a })}>✏️</button>
-                <button className="text-brand-red hover:opacity-75" onClick={() => handleRemoveArea(a)}>❌</button>
+              <div className="flex gap-1 ml-1 border-l border-brand-blue/20 pl-2">
+                <button className="text-brand-blue dark:text-blue-400 hover:text-blue-800 transition-colors" onClick={() => setEditAreaModal({ open: true, oldName: a, newName: a })}>✏️</button>
+                <button className="text-brand-red hover:text-red-800 transition-colors" onClick={() => handleRemoveArea(a)}>❌</button>
               </div>
             </span>
           ))}
@@ -122,7 +122,7 @@ export function AdminView() {
       </div>
 
       {/* Personnel Section */}
-      <div className="card !bg-gradient-to-br from-purple-50 to-indigo-50 dark:from-purple-950/20 dark:to-indigo-900/20 !border-none shadow-sm">
+      <div className="card shadow-sm border-brand-blue/20">
         <div className="flex items-center gap-4 mb-2">
           <div className="w-12 h-12 rounded-[20px] bg-purple-100 dark:bg-purple-950/80 text-purple-600 dark:text-purple-400 flex items-center justify-center animate-pulse-soft shadow-md">
             <Users size={26} className="drop-shadow-sm" />
@@ -136,25 +136,25 @@ export function AdminView() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
           <div>
             <label className="form-label">Nombre Completo *</label>
-            <input type="text" className="w-full p-2.5 border border-[var(--theme-bdr)] rounded-lg text-sm bg-surface outline-none focus:border-[#999]" placeholder="Nombres y apellidos completos" value={newMember.name} onChange={e => setNewMember({...newMember, name: e.target.value})} />
+            <input type="text" className="w-full p-2.5 border border-brand-blue/20 rounded-lg text-sm bg-transparent outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-all font-medium" placeholder="Nombres y apellidos completos" value={newMember.name} onChange={e => setNewMember({...newMember, name: e.target.value})} />
           </div>
           <div>
             <label className="form-label">Correo Electrónico</label>
-            <input type="email" className="w-full p-2.5 border border-[var(--theme-bdr)] rounded-lg text-sm bg-surface outline-none focus:border-[#999]" placeholder="correo@ejemplo.com" value={newMember.email} onChange={e => setNewMember({...newMember, email: e.target.value})} />
+            <input type="email" className="w-full p-2.5 border border-brand-blue/20 rounded-lg text-sm bg-transparent outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-all font-medium" placeholder="correo@ejemplo.com" value={newMember.email} onChange={e => setNewMember({...newMember, email: e.target.value})} />
           </div>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
           <div>
             <label className="form-label">Área *</label>
-            <select className="w-full p-2.5 border border-[var(--theme-bdr)] rounded-lg text-sm bg-surface outline-none focus:border-[#999]" value={newMember.area} onChange={e => setNewMember({...newMember, area: e.target.value})}>
+            <select className="w-full p-2.5 border border-brand-blue/20 rounded-lg text-sm bg-transparent outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-all font-medium" value={newMember.area} onChange={e => setNewMember({...newMember, area: e.target.value})}>
               <option value="">— Seleccionar Área —</option>
               {areas.map(a => <option key={a} value={a}>{a}</option>)}
             </select>
           </div>
           <div>
             <label className="form-label">Rol *</label>
-            <select className="w-full p-2.5 border border-[var(--theme-bdr)] rounded-lg text-sm bg-surface outline-none focus:border-[#999]" value={newMember.role} onChange={e => setNewMember({...newMember, role: e.target.value})}>
+            <select className="w-full p-2.5 border border-brand-blue/20 rounded-lg text-sm bg-transparent outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-all font-medium" value={newMember.role} onChange={e => setNewMember({...newMember, role: e.target.value})}>
               <option value="">— Seleccionar Rol —</option>
               <option value="Directora">Directora</option>
               <option value="Coordinador General">Coordinador General</option>
@@ -166,21 +166,21 @@ export function AdminView() {
         
         <button className="btn-success mb-6" onClick={handleAddMember}>+ Agregar Miembro</button>
 
-        <div className="border-t border-[var(--theme-bdr)] pt-6 mt-2">
-          <div className="text-[13px] font-semibold mb-3">
-            Personal Registrado <span className="inline-block bg-[var(--theme-bdr)] text-[var(--theme-muted)] px-2 py-0.5 rounded-full ml-1">{members.length}</span>
+        <div className="border-t border-brand-blue/10 pt-6 mt-2">
+          <div className="text-[13px] font-semibold mb-3 text-brand-blue/80">
+            Personal Registrado <span className="inline-block bg-brand-blue/10 text-brand-blue dark:text-blue-400 px-2 py-0.5 rounded-full ml-1 font-bold">{members.length}</span>
           </div>
           
           <div className="overflow-x-auto">
             {members.length === 0 ? (
-              <div className="text-center py-12 bg-[var(--theme-bg)] rounded-[24px] mt-4 flex flex-col items-center">
-                 <LayoutDashboard size={40} className="text-[var(--theme-muted)] opacity-50 mb-4 animate-float"/>
-                 <div className="font-bold text-[14px] text-[var(--theme-txt)]">No hay miembros registrados aún</div>
-                 <div className="font-medium text-[12px] text-[var(--theme-muted)]">Completa el formulario de arriba para añadir al primer integrante.</div>
+              <div className="text-center py-12 bg-gradient-to-br from-blue-50/50 to-indigo-50/50 dark:from-slate-800 dark:to-slate-900 border border-brand-blue/10 rounded-[24px] mt-4 flex flex-col items-center">
+                 <LayoutDashboard size={40} className="text-brand-blue/50 mb-4 animate-float"/>
+                 <div className="font-bold text-[14px] text-brand-blue dark:text-blue-400">No hay miembros registrados aún</div>
+                 <div className="font-medium text-[12px] text-brand-blue/60">Completa el formulario de arriba para añadir al primer integrante.</div>
               </div>
             ) : (
               <table className="w-full text-left text-[13px]">
-                <thead className="bg-[var(--theme-bg)]">
+                <thead className="bg-brand-blue/5 dark:bg-slate-800 border-b border-brand-blue/20">
                   <tr>
                     <th className="py-2.5 px-3 font-semibold text-muted border-b border-[var(--theme-bdr)]">Nombre</th>
                     <th className="py-2.5 px-3 font-semibold text-muted border-b border-[var(--theme-bdr)]">Correo</th>
@@ -214,10 +214,10 @@ export function AdminView() {
       <Modal isOpen={editAreaModal.open} onClose={() => setEditAreaModal({...editAreaModal, open: false})} title="Editar Área" subtitle="Modifica el nombre del área. Los miembros asignados se actualizarán automáticamente.">
         <div className="mb-4">
           <label className="form-label">Nombre del Área</label>
-          <input type="text" className="w-full p-2.5 border border-[var(--theme-bdr)] rounded-lg text-sm" value={editAreaModal.newName} onChange={e => setEditAreaModal({...editAreaModal, newName: e.target.value})} />
+          <input type="text" className="w-full p-2.5 border border-brand-blue/20 rounded-lg text-sm focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-all font-medium" value={editAreaModal.newName} onChange={e => setEditAreaModal({...editAreaModal, newName: e.target.value})} />
         </div>
         <div className="flex justify-end gap-3">
-          <button className="btn-outline" onClick={() => setEditAreaModal({...editAreaModal, open: false})}>Cancelar</button>
+          <button className="btn-outline border-brand-blue/20 text-brand-blue dark:text-blue-400" onClick={() => setEditAreaModal({...editAreaModal, open: false})}>Cancelar</button>
           <button className="btn-primary" onClick={handleEditArea}>Guardar cambio</button>
         </div>
       </Modal>
@@ -227,22 +227,22 @@ export function AdminView() {
           <div className="space-y-4 mb-5">
             <div>
               <label className="form-label">Nombre Completo</label>
-              <input type="text" className="w-full p-2.5 border rounded-lg text-sm" value={editMemberModal.name} onChange={e => setEditMemberModal({...editMemberModal, name: e.target.value})} />
+              <input type="text" className="w-full p-2.5 border border-brand-blue/20 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-all rounded-lg text-sm font-medium" value={editMemberModal.name} onChange={e => setEditMemberModal({...editMemberModal, name: e.target.value})} />
             </div>
             <div>
               <label className="form-label">Correo Electrónico</label>
-              <input type="email" className="w-full p-2.5 border rounded-lg text-sm" value={editMemberModal.email} onChange={e => setEditMemberModal({...editMemberModal, email: e.target.value})} />
+              <input type="email" className="w-full p-2.5 border border-brand-blue/20 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-all rounded-lg text-sm font-medium" value={editMemberModal.email} onChange={e => setEditMemberModal({...editMemberModal, email: e.target.value})} />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="form-label">Área</label>
-                <select className="w-full p-2.5 border rounded-lg text-sm bg-white" value={editMemberModal.area} onChange={e => setEditMemberModal({...editMemberModal, area: e.target.value})}>
+                <select className="w-full p-2.5 border border-brand-blue/20 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-all rounded-lg text-sm bg-transparent font-medium" value={editMemberModal.area} onChange={e => setEditMemberModal({...editMemberModal, area: e.target.value})}>
                   {areas.map(a => <option key={a} value={a}>{a}</option>)}
                 </select>
               </div>
               <div>
                 <label className="form-label">Rol</label>
-                <select className="w-full p-2.5 border rounded-lg text-sm bg-white" value={editMemberModal.role} onChange={e => setEditMemberModal({...editMemberModal, role: e.target.value})}>
+                <select className="w-full p-2.5 border border-brand-blue/20 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-all rounded-lg text-sm bg-transparent font-medium" value={editMemberModal.role} onChange={e => setEditMemberModal({...editMemberModal, role: e.target.value})}>
                   <option value="Directora">Directora</option>
                   <option value="Coordinador General">Coordinador General</option>
                   <option value="Coordinador de Área">Coordinador de Área</option>

@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { supabase } from '../lib/supabase';
-import { Network, Lock, Mail, Loader2 } from 'lucide-react';
+import { Lock, Mail, Loader2, Eye, EyeOff } from 'lucide-react';
 import toast from 'react-hot-toast';
+import logoHuellas from '../assets/LogoHuellas.png';
 
 export function LoginView() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -33,23 +35,23 @@ export function LoginView() {
       
       <div className="w-full max-w-md bg-white/70 dark:bg-slate-900/70 backdrop-blur-3xl rounded-[40px] p-10 lg:p-12 shadow-2xl border border-white/50 dark:border-white/5 relative z-10 animate-fade-in text-center">
         
-        <div className="w-20 h-20 bg-gradient-to-tr from-brand-blue to-blue-400 dark:from-blue-600 dark:to-blue-400 rounded-3xl mx-auto flex items-center justify-center text-white shadow-xl mb-8 transform rotate-3">
-          <Network size={40} className="drop-shadow-md -rotate-3" />
+        <div className="mx-auto flex items-center justify-center mb-6">
+          <img src={logoHuellas} alt="Huellas 360" className="w-32 h-auto drop-shadow-md" />
         </div>
 
         <h1 className="text-3xl font-black text-brand-blue dark:text-white mb-2 tracking-tight">Huellas 360°</h1>
-        <p className="text-sm font-medium text-muted dark:text-slate-400 mb-8">Gestión Estratégica de Talento Humano</p>
+        <p className="text-sm font-medium text-brand-blue/80 dark:text-slate-400 mb-8">Gestión Estratégica de Talento Humano</p>
 
         <form onSubmit={handleLogin} className="space-y-4 text-left">
           
           <div>
             <label className="block text-[13px] font-bold text-text dark:text-slate-200 mb-2">Correo Electrónico</label>
             <div className="relative">
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-muted dark:text-slate-400" size={18} />
+              <Mail className="absolute left-5 top-1/2 -translate-y-1/2 text-brand-blue/70 dark:text-slate-400" size={20} />
               <input
                 type="email"
                 required
-                className="w-full bg-white dark:bg-slate-800 border border-border dark:border-slate-700 text-text dark:text-white rounded-[16px] pl-12 pr-4 py-3.5 text-sm outline-none focus:border-brand-blue dark:focus:border-blue-500 focus:ring-2 focus:ring-brand-blue/20 dark:focus:ring-blue-500/20 transition-all font-medium"
+                className="w-full bg-white dark:bg-slate-800 border border-border dark:border-slate-700 text-text dark:text-white rounded-[16px] !pl-[60px] !pr-4 py-3.5 text-sm outline-none focus:border-brand-blue dark:focus:border-blue-500 focus:ring-2 focus:ring-brand-blue/20 dark:focus:ring-blue-500/20 transition-all font-medium"
                 placeholder="talento@semillero.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -60,15 +62,22 @@ export function LoginView() {
           <div>
             <label className="block text-[13px] font-bold text-text dark:text-slate-200 mb-2">Contraseña</label>
             <div className="relative">
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted dark:text-slate-400" size={18} />
+              <Lock className="absolute left-5 top-1/2 -translate-y-1/2 text-brand-blue/70 dark:text-slate-400" size={20} />
               <input
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 required
-                className="w-full bg-white dark:bg-slate-800 border border-border dark:border-slate-700 text-text dark:text-white rounded-[16px] pl-12 pr-4 py-3.5 text-sm outline-none focus:border-brand-blue dark:focus:border-blue-500 focus:ring-2 focus:ring-brand-blue/20 dark:focus:ring-blue-500/20 transition-all font-medium"
+                className="w-full bg-white dark:bg-slate-800 border border-border dark:border-slate-700 text-text dark:text-white rounded-[16px] !pl-[60px] !pr-[60px] py-3.5 text-sm outline-none focus:border-brand-blue dark:focus:border-blue-500 focus:ring-2 focus:ring-brand-blue/20 dark:focus:ring-blue-500/20 transition-all font-medium"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-5 top-1/2 -translate-y-1/2 text-brand-blue/70 dark:text-slate-400 hover:text-brand-blue transition-colors focus:outline-none"
+              >
+                {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
+              </button>
             </div>
           </div>
 
