@@ -1,0 +1,20 @@
+src/components/Layout.tsx(1,10): error TS1484: 'ReactNode' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/components/Modal.tsx(1,10): error TS1484: 'ReactNode' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/pages/AdminView.tsx(196,88): error TS2345: Argument of type '{ id: string; name: string; email: string; area: string; role: string; }' is not assignable to parameter of type 'SetStateAction<{ open: boolean; id: string; name: string; email: string; area: string; role: string; } | null>'.
+  Property 'open' is missing in type '{ id: string; name: string; email: string; area: string; role: string; }' but required in type '{ open: boolean; id: string; name: string; email: string; area: string; role: string; }'.
+src/pages/EvaluacionView.tsx(37,17): error TS2345: Argument of type 'QualScore' is not assignable to parameter of type 'SetStateAction<Record<string, Record<string, number>>>'.
+  Type 'QualScore' is not assignable to type 'Record<string, Record<string, number>>'.
+    Index signature for type 'string' is missing in type 'QualScore'.
+src/pages/EvaluacionView.tsx(64,7): error TS2739: Type 'Record<string, Record<string, number>>' is missing the following properties from type 'QualScore': lider, pares, auto
+src/pages/EvaluacionView.tsx(87,24): error TS2345: Argument of type '{ evaluado: boolean; asist: number; entr: number; aportes: number; qual: Record<string, Record<string, number>>; id: string; name: string; email: string; area: string; role: "Directora" | "Coordinador General" | "Coordinador de \u00C1rea" | "Miembro" | string; fortalezas: string[]; plan: string; periodo?: string; }' is not assignable to parameter of type 'Member'.
+  Types of property 'qual' are incompatible.
+    Type 'Record<string, Record<string, number>>' is missing the following properties from type 'QualScore': lider, pares, auto
+src/pages/EvaluacionView.tsx(88,27): error TS2345: Argument of type '{ evaluado: boolean; asist: number; entr: number; aportes: number; qual: Record<string, Record<string, number>>; id: string; name: string; email: string; area: string; role: "Directora" | "Coordinador General" | "Coordinador de \u00C1rea" | "Miembro" | string; fortalezas: string[]; plan: string; periodo?: string; }' is not assignable to parameter of type 'Pick<Member, "evaluado" | "qual">'.
+  Types of property 'qual' are incompatible.
+    Type 'Record<string, Record<string, number>>' is missing the following properties from type 'QualScore': lider, pares, auto
+src/pages/EvaluacionView.tsx(89,24): error TS2345: Argument of type '{ evaluado: boolean; asist: number; entr: number; aportes: number; qual: Record<string, Record<string, number>>; id: string; name: string; email: string; area: string; role: "Directora" | "Coordinador General" | "Coordinador de \u00C1rea" | "Miembro" | string; fortalezas: string[]; plan: string; periodo?: string; }' is not assignable to parameter of type 'Member'.
+  Types of property 'qual' are incompatible.
+    Type 'Record<string, Record<string, number>>' is missing the following properties from type 'QualScore': lider, pares, auto
+src/store/useAppStore.ts(3,10): error TS1484: 'Member' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/utils/scoring.ts(1,10): error TS1484: 'Member' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/utils/scoring.ts(1,18): error TS1484: 'Criteria' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.

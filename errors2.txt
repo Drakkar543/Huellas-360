@@ -1,0 +1,77 @@
+[36mvite v8.1.4 [32mbuilding client environment for production...[36m[39m
+[2Ktransforming...✓ 1793 modules transformed.
+
+Error: Cannot apply unknown utility class `bg-surface`
+    at onInvalidCandidate (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\tailwindcss\dist\lib.js:21:1879)
+    at Re (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\tailwindcss\dist\lib.js:16:39409)
+    at C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\tailwindcss\dist\lib.js:21:711
+    at jr (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\tailwindcss\dist\lib.js:3:1775)
+    at I (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\tailwindcss\dist\lib.js:3:1377)
+    at Ee (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\tailwindcss\dist\lib.js:21:172)
+    at Cn (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\tailwindcss\dist\lib.js:38:294)
+    at async Sn (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\tailwindcss\dist\lib.js:38:631)
+    at async ln (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\@tailwindcss\node\dist\index.js:10:3415)
+    at async E (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\@tailwindcss\postcss\dist\index.js:10:3984)
+[31m✗[39m Build failed in 412ms
+[31merror during build:
+[31mBuild failed with 1 error:
+
+[plugin vite:css] C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento Humano Herramienta/huellas-360-react/src/index.css:1:0
+CssSyntaxError: [postcss] tailwindcss: C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento Humano Herramienta/huellas-360-react/src/index.css:1:1: Cannot apply unknown utility class `bg-surface`
+    at Input.error (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\postcss\lib\input.js:135:16)
+    at Root.error (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\postcss\lib\node.js:166:32)
+    at Object.Once (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\@tailwindcss\postcss\dist\index.js:10:6918)
+    at async LazyResult.runAsync (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\postcss\lib\lazy-result.js:299:11)
+    at async runPostCSS (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/vite/dist/node/chunks/node.js:22599:19)
+    at async compilePostCSS (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/vite/dist/node/chunks/node.js:22583:6)
+    at async compileCSS (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/vite/dist/node/chunks/node.js:22513:26)
+    at async TransformPluginContextImpl.handler (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/vite/dist/node/chunks/node.js:22010:47)
+    at async plugin (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/rolldown/dist/shared/bindingify-input-options-XPJLJOD0.mjs:1511:16)
+    at async plugin.<computed> (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/rolldown/dist/shared/bindingify-input-options-XPJLJOD0.mjs:1959:12)[31m
+    at aggregateBindingErrorsIntoJsError (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/rolldown/dist/shared/error-BHRSI0R7.mjs:48:18)
+    at unwrapBindingResult (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/rolldown/dist/shared/error-BHRSI0R7.mjs:18:128)
+    at #build (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/rolldown/dist/shared/rolldown-build-CtPvmZgJ.mjs:3276:34)
+    at async buildEnvironment (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/vite/dist/node/chunks/node.js:33011:66)
+    at async Object.build (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/vite/dist/node/chunks/node.js:33433:19)
+    at async Object.buildApp (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/vite/dist/node/chunks/node.js:33430:153)
+    at async CAC.<anonymous> (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/vite/dist/node/cli.js:776:3) {
+  errors: [Getter/Setter]
+}[39m
+
+Command failed: npx vite build
+Error: Cannot apply unknown utility class `bg-surface`
+    at onInvalidCandidate (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\tailwindcss\dist\lib.js:21:1879)
+    at Re (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\tailwindcss\dist\lib.js:16:39409)
+    at C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\tailwindcss\dist\lib.js:21:711
+    at jr (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\tailwindcss\dist\lib.js:3:1775)
+    at I (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\tailwindcss\dist\lib.js:3:1377)
+    at Ee (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\tailwindcss\dist\lib.js:21:172)
+    at Cn (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\tailwindcss\dist\lib.js:38:294)
+    at async Sn (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\tailwindcss\dist\lib.js:38:631)
+    at async ln (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\@tailwindcss\node\dist\index.js:10:3415)
+    at async E (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\@tailwindcss\postcss\dist\index.js:10:3984)
+[31m✗[39m Build failed in 412ms
+[31merror during build:
+[31mBuild failed with 1 error:
+
+[plugin vite:css] C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento Humano Herramienta/huellas-360-react/src/index.css:1:0
+CssSyntaxError: [postcss] tailwindcss: C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento Humano Herramienta/huellas-360-react/src/index.css:1:1: Cannot apply unknown utility class `bg-surface`
+    at Input.error (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\postcss\lib\input.js:135:16)
+    at Root.error (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\postcss\lib\node.js:166:32)
+    at Object.Once (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\@tailwindcss\postcss\dist\index.js:10:6918)
+    at async LazyResult.runAsync (C:\Users\bruru\Documents\HI-SEMILLERO\APPS\Talento Humano Herramienta\huellas-360-react\node_modules\postcss\lib\lazy-result.js:299:11)
+    at async runPostCSS (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/vite/dist/node/chunks/node.js:22599:19)
+    at async compilePostCSS (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/vite/dist/node/chunks/node.js:22583:6)
+    at async compileCSS (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/vite/dist/node/chunks/node.js:22513:26)
+    at async TransformPluginContextImpl.handler (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/vite/dist/node/chunks/node.js:22010:47)
+    at async plugin (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/rolldown/dist/shared/bindingify-input-options-XPJLJOD0.mjs:1511:16)
+    at async plugin.<computed> (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/rolldown/dist/shared/bindingify-input-options-XPJLJOD0.mjs:1959:12)[31m
+    at aggregateBindingErrorsIntoJsError (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/rolldown/dist/shared/error-BHRSI0R7.mjs:48:18)
+    at unwrapBindingResult (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/rolldown/dist/shared/error-BHRSI0R7.mjs:18:128)
+    at #build (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/rolldown/dist/shared/rolldown-build-CtPvmZgJ.mjs:3276:34)
+    at async buildEnvironment (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/vite/dist/node/chunks/node.js:33011:66)
+    at async Object.build (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/vite/dist/node/chunks/node.js:33433:19)
+    at async Object.buildApp (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/vite/dist/node/chunks/node.js:33430:153)
+    at async CAC.<anonymous> (file:///C:/Users/bruru/Documents/HI-SEMILLERO/APPS/Talento%20Humano%20Herramienta/huellas-360-react/node_modules/vite/dist/node/cli.js:776:3) {
+  errors: [Getter/Setter]
+}[39m
